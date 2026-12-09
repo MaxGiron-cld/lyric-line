@@ -1,0 +1,61 @@
+# XcodeGen project description. GitHub turns this into an Xcode project
+# on its Macs, so there's no .xcodeproj to keep in the repo.
+name: LyricLine
+options:
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+
+targets:
+  LyricLine:
+    type: application
+    platform: iOS
+    sources: [LyricLine, Shared]
+    scheme: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lyricline.app
+    info:
+      path: LyricLine/Info.plist
+      properties:
+        CFBundleDisplayName: Lyric Line
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [audio]
+        NSSupportsLiveActivities: true
+        NSSupportsLiveActivitiesFrequentUpdates: true
+        CFBundleURLTypes:
+          - CFBundleURLName: com.lyricline.app.login
+            CFBundleURLSchemes: [lyricline]
+        LSApplicationQueriesSchemes: [spotify]
+    entitlements:
+      path: LyricLine/LyricLine.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.lyricline.shared]
+    dependencies:
+      - target: LyricWidget
+
+  LyricWidget:
+    type: app-extension
+    platform: iOS
+    sources: [LyricWidget, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lyricline.app.widget
+    info:
+      path: LyricWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Lyric Line
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: LyricWidget/LyricWidget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.lyricline.shared]
